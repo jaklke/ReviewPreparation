@@ -113,10 +113,8 @@ def main():
         feat_rel = t.get("FeatureReleaseVersion", "") or ""
         sla = t.get("SlaLevel", "") or ""
         state = t.get("Status", "") or ""
-        dev_full = ""
-        if state == "In Progress":
-            dev_full = (t.get("Assignee") or {}).get("Name", "") or ""
-        dev_full = dev_full or (t.get("Developer") or {}).get("Name", "") or ""
+        dev_full = (t.get("Developer") or {}).get("Name", "") or ""
+        dev_full = dev_full or (t.get("Assignee") or {}).get("Name", "") or ""
         dev = dev_full.split()[0] if dev_full else ""
         proj = (t.get("Project") or {}).get("Title", "") or ""
         product = get_product(t)

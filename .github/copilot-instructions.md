@@ -14,6 +14,28 @@ This repository supports **sprint review preparation**. When asked to prepare a 
    ```
 4. The script handles `$id`/`$ref` resolution, field extraction, product derivation, sorting, and HTML generation.
 
+### Sprint Review PowerPoint Workflow
+
+When the user provides a starter PowerPoint, create a copy with
+`scripts/create_sprint_review_deck.py` after generating the task data. Use the
+updated starter deck supplied by the user, preserve its Product Review slide
+layout, and populate these sections:
+
+- `SRM` → SRM
+- `UD API` → User-Defined API
+- `Process Automation` → Automation & Scheduler
+- `Internal CI/CD` → Internal CI/CD
+- `Object Models` → Object Models
+- Every other product → Others
+
+Always update the date placeholder on the title slide with the review date and
+verify that the date is visibly rendered in a PowerPoint export. For the
+Developer column, use `Developer.Name`, falling back to `Assignee.Name` when
+the developer is missing (including all `In Progress` tasks). Never leave a
+developer cell blank when either API field contains a name. Verify all task
+IDs are present exactly once and visually inspect the title slide and dense
+Product Review slides before delivering the copied deck.
+
 ## Fields to Extract
 
 | Column header | API field | Notes |
@@ -26,7 +48,7 @@ This repository supports **sprint review preparation**. When asked to prepare a 
 | Feature Release | `FeatureReleaseVersion` | Plain text |
 | SLA | `SlaLevel` | Plain text |
 | State | `Status` | Plain text |
-| Developer | `Developer.Name` | First name only (split on space, take first word) |
+| Developer | `Developer.Name`, fallback `Assignee.Name` | First name only (split on space, take first word); use the assignee whenever the developer is missing |
 | Project | `Project.Title` | Plain text |
 | Product | derived | See **Product derivation** below |
 
@@ -37,7 +59,7 @@ Derive the **Product** column value using this priority order:
 1. **IDP exception**: if `Project.Title` is exactly `SLC-SE-DataMiner Solutions-IDP` → `IDP`
 2. **Project starts with "R&D"**: strip the `R&D ` prefix from `Project.Title` and use the remainder (e.g. `R&D Data Engine` → `Data Engine`)
 3. **Label starts with "R&D"**: find the first entry in `Labels` whose title starts with `R&D`, strip the `R&D ` prefix (e.g. label `R&D Communication & Synchronisation` → `Communication & Synchronisation`)
-4. **Fallback**: Put `Other` if none of the above rules match
+4. **Fallback**: Put `Other` if none of the above rules match. In the PowerPoint, place these tasks on the Others slide.
 Also include `Labels` in the API call (they are returned automatically with `get_tasks_by_id_raw`) — no extra fetch is needed.
 
 ## Sorting

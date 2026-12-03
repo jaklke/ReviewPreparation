@@ -36,6 +36,12 @@ Tables are sorted alphabetically by product, then by state: Completed → Ready 
 
 > `index.html` is git-ignored and never committed.
 
+To create a PowerPoint copy from a starter deck, use the generated task JSON
+with `scripts/create_sprint_review_deck.py`. The deck generator updates the
+title-slide review date, fills Developer from `Developer.Name` with an
+`Assignee.Name` fallback, maps Internal CI/CD to its dedicated slide, and
+sends every unmapped product to Others.
+
 ## How the Product column is derived
 
 | Condition | Product value |
@@ -50,6 +56,7 @@ Tables are sorted alphabetically by product, then by state: Completed → Ready 
 | File | Description |
 |---|---|
 | `scripts/generate_sprint_review.py` | Reads Skyline API JSON from stdin, writes `index.html` |
+| `scripts/create_sprint_review_deck.py` | Copies a starter deck and populates the Product Review slides |
 | `scripts/generate_sprint_planning.py` | Reads Skyline API JSON from stdin, writes `sprint-planning.html` (top 15 backlog tasks) |
 | `.github/copilot-instructions.md` | Instructions that guide Copilot's behaviour in this repo |
 
