@@ -19,7 +19,10 @@ This repository supports **sprint review preparation**. When asked to prepare a 
 When the user provides a starter PowerPoint, create a copy with
 `scripts/create_sprint_review_deck.py` after generating the task data. Use the
 updated starter deck supplied by the user, preserve its Product Review slide
-layout, and populate these sections:
+layout, and save the generated deck as `SprintReview_YYYY_MM_DD.pptx`, using
+the review date in the filename (for example, `SprintReview_2027_02_05.pptx`
+for 5 February 2027). Never use a generic or undated PowerPoint filename.
+Populate these sections:
 
 - `SRM` → SRM
 - `UD API` → User-Defined API

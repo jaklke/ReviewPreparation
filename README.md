@@ -37,10 +37,12 @@ Tables are sorted alphabetically by product, then by state: Completed → Ready 
 > `index.html` is git-ignored and never committed.
 
 To create a PowerPoint copy from a starter deck, use the generated task JSON
-with `scripts/create_sprint_review_deck.py`. The deck generator updates the
-title-slide review date, fills Developer from `Developer.Name` with an
-`Assignee.Name` fallback, maps Internal CI/CD to its dedicated slide, and
-sends every unmapped product to Others.
+with `scripts/create_sprint_review_deck.py`. Name the output deck using
+`SprintReview_YYYY_MM_DD.pptx` based on the review date (for example,
+`SprintReview_2027_02_05.pptx` for 5 February 2027). The deck generator
+updates the title-slide review date, fills Developer from `Developer.Name`
+with an `Assignee.Name` fallback, maps Internal CI/CD to its dedicated slide,
+and sends every unmapped product to Others.
 
 ## How the Product column is derived
 
